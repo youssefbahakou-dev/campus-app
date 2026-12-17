@@ -1,0 +1,11 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+#root main {
+  background-color: rgba(137, 128, 238, 0.138);
+}
+main{
+  padding: 15px;
+}
