@@ -5,7 +5,46 @@
 }
 #root main {
   background-color: rgba(137, 128, 238, 0.138);
-}
-main{
+  height: 100vh;
   padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+#root main .CartesContainer{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+  gap: 20px;
+  background-color: white;
+  padding: 80px 20px;
+  border-radius: 30px;
+}
+@media(max-width : 600px){
+  #root main .CartesContainer{
+    grid-template-columns: 1fr;
+  }
+
+}
+#root main .CartesContainer .carte {
+  border: solid black 1px ;
+  padding: 10px;
+
+}
+#root main .CartesContainer .carteSelectionnee {
+  border: solid rgb(0, 223, 7) 1px ;
+  background-color:  rgba(0, 223, 7, 0.307) ;
+  padding: 10px;
+  
+
+}
+#root main .CartesContainer section .notdisabled{
+  color: white;
+  background-color: blue;
+  padding: 10px;
+}
+#root main .CartesContainer section .disabled{
+  color: white;
+  padding: 10px;
+  background-color: red;
 }
