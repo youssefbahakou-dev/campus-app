@@ -5,7 +5,7 @@ function Inscription({atelier,annuler}) {
     <div>
         <h3>hello</h3>
         <p>{atelier.titre}</p>
-        <button onClick={()=>{annuler(null)}}>annuler l'insription</button>
+        <button onClick={()=>{annuler()}}>annuler l'insription</button>
     </div>
   )
 }

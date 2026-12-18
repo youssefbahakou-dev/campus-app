@@ -3,22 +3,31 @@ import CarteAtelier from './components/CarteAtelier.jsx'
 import Entete  from './components/Entete.jsx'
 import PiedDePage from './components/PiedDePage.jsx'
 import Inscription from './components/Inscription.jsx'
+import RechercheEtCase from './components/RechercheEtCase.jsx'
 import ateliers from '../ateliers.js'
 import './App.css'
 
 function App() {
   const [idSelectionne, setIdSelectionne] = useState(null);  
+  const [search, setSearch] = useState('');  
+  const [checked, setChecked] = useState(false);
+  let FirstFiltredateliers = ateliers
+  if(checked){
+    FirstFiltredateliers = ateliers.filter(a => a.places > 0)
+  }
+  const SecondFiltredateliers = FirstFiltredateliers.filter( a => a.titre.toLowerCase().includes(search.toLowerCase()) || a.niveau.toLowerCase().includes(search.toLowerCase()) )
   function onChoisir(id){
     setIdSelectionne(id)
   }
-  function annuler(x){
-    setIdSelectionne(x)
+  function annuler(){
+    setIdSelectionne(null)
   }
   return(
     <main>
       <Entete ateliers={ateliers}/>
+      <RechercheEtCase search={search} setSearch={setSearch} checked={checked} setChecked={setChecked}/>
       <div className='CartesContainer'>
-        {ateliers.map((atelier) =>
+        {SecondFiltredateliers.map((atelier) =>
           (<CarteAtelier 
             key={atelier.id} 
             id={atelier.id} 
