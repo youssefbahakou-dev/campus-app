@@ -5,11 +5,10 @@
 }
 #root main {
   background-color: rgba(137, 128, 238, 0.138);
-  height: 100vh;
-  padding: 30px;
+  padding: 20px;
   display: flex;
-  justify-content: space-between;
   flex-direction: column;
+  gap: 20px;
 }
 #root main .CartesContainer{
   display: grid;
@@ -56,6 +55,19 @@
 }
 #root main .inscription form {
   border: solid 1px black;
-  padding: 20px;
+  padding: 10px;
   margin: 10px;
+}
+#root main  .listeInscriptions{
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 30px;
+}
+#root main  .listeInscriptions table{
+  border-collapse: collapse;
+}
+#root main .listeInscriptions th,
+#root main .listeInscriptions td {
+    padding: 5px;
+    text-align: center;
 }

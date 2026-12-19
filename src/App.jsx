@@ -4,6 +4,7 @@ import Entete  from './components/Entete.jsx'
 import PiedDePage from './components/PiedDePage.jsx'
 import Inscription from './components/Inscription.jsx'
 import RechercheEtCase from './components/RechercheEtCase.jsx'
+import ListeInscriptions  from './components/ListeInscriptions.jsx'
 import ateliers from '../ateliers.js'
 import './App.css'
 
@@ -56,6 +57,7 @@ function App() {
                                      annuler={annuler} 
                                      ajouterInscription={ajouterInscription}
                                      inscriptions={inscriptions}/>}
+      <ListeInscriptions inscriptions={inscriptions}/>
       <PiedDePage/>
     </main>
   )
