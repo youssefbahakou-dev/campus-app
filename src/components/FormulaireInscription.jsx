@@ -1,5 +1,5 @@
 import { useState } from 'react'
-
+import Chrono from './Chrono.jsx';
 function FormulaireInscription({atelier,ajouterInscription,inscriptions,annuler}) {
   const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
@@ -59,6 +59,7 @@ function FormulaireInscription({atelier,ajouterInscription,inscriptions,annuler}
     <form action="" onSubmit={handleSubmit}>
       <h2>Inscription à l'atelier</h2>
       <p>Atelier sélectionné : {atelier.titre}</p>
+      <Chrono/>
       <div>
         <label htmlFor="nom">Nom :</label>
         <input
