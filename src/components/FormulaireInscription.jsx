@@ -47,7 +47,8 @@ function FormulaireInscription({atelier,ajouterInscription,inscriptions,annuler}
       id: crypto.randomUUID(),
       atelierId: atelier.id,
       nom: nom.trim(),
-      email: email.trim()
+      email: email.trim(),
+      titre : atelier.titre
     }
     ajouterInscription(newInscription)
     annuler()

@@ -13,11 +13,24 @@ function App() {
   const [search, setSearch] = useState('');  
   const [checked, setChecked] = useState(false);
   const [inscriptions, setInscriptions] = useState([]);
-  let FirstFiltredateliers = ateliers
+
+  const ateliersAvecPlacesRestantes = ateliers.map((atelier) => {
+    const PlacesRestant = atelier.places - 
+    inscriptions
+    .filter(i => i.atelierId === atelier.id)
+    .length 
+
+    return {
+      ...atelier,
+      placesRestantes : PlacesRestant
+    };
+  });
+  let FirstFiltredateliers = ateliersAvecPlacesRestantes
   if(checked){
-    FirstFiltredateliers = ateliers.filter(a => a.places > 0)
+    FirstFiltredateliers = ateliersAvecPlacesRestantes.filter(a => a.placesRestantes > 0)
   }
   const SecondFiltredateliers = FirstFiltredateliers.filter( a => a.titre.toLowerCase().includes(search.trim().toLowerCase()) || a.niveau.toLowerCase().includes(search.toLowerCase()) )
+
   function onChoisir(id){
     setIdSelectionne(id)
   }
@@ -47,13 +60,14 @@ function App() {
               places={atelier.places}
               onChoisir={onChoisir}
               idSelectionne={idSelectionne}
+              placesRestantes={atelier.placesRestantes}
               />
             )
           )}
         </div>
         )
         }
-      {idSelectionne && <Inscription atelier={ateliers.find(atelier => atelier.id === idSelectionne)}
+      {idSelectionne && <Inscription atelier={ateliersAvecPlacesRestantes.find(atelier => atelier.id === idSelectionne)}
                                      annuler={annuler} 
                                      ajouterInscription={ajouterInscription}
                                      inscriptions={inscriptions}/>}

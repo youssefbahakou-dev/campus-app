@@ -9,6 +9,7 @@ function ListeInscriptions({ inscriptions }) {
                 <table border={1}>
                     <thead>
                         <tr>
+                            <th>Titre</th>
                             <th>Nom</th>
                             <th>Email</th>
                             <th>ID Atelier</th>
@@ -18,6 +19,7 @@ function ListeInscriptions({ inscriptions }) {
                     <tbody>
                         {inscriptions.map((inscription) => (
                             <tr key={inscription.id}>
+                                <td>{inscription.titre}</td>
                                 <td>{inscription.nom}</td>
                                 <td>{inscription.email}</td>
                                 <td>{inscription.atelierId}</td>

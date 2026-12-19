@@ -27,15 +27,16 @@
 }
 #root main .CartesContainer .carte {
   border: solid black 1px ;
-  padding: 10px;
 
 }
 #root main .CartesContainer .carteSelectionnee {
   border: solid rgb(0, 223, 7) 1px ;
   background-color:  rgba(0, 223, 7, 0.307) ;
-  padding: 10px;
   
 
+}
+#root main .CartesContainer section h3{
+  background-color: yellow;
 }
 #root main .CartesContainer section .notdisabled{
   color: white;
