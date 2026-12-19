@@ -1,11 +1,16 @@
 import { useState } from 'react'
-
-function Inscription({atelier,annuler}) {
+import FormulaireInscription from '../components/FormulaireInscription.jsx'
+function Inscription({atelier,annuler,ajouterInscription,inscriptions}) {
+  
   return(
-    <div>
-        <h3>hello</h3>
-        <p>{atelier.titre}</p>
+    <div className='inscription'>
+        <h1>{atelier.titre}</h1>
         <button onClick={()=>{annuler()}}>annuler l'insription</button>
+        <FormulaireInscription atelier={atelier} 
+                          ajouterInscription={ajouterInscription}
+                          inscriptions={inscriptions}
+                          annuler={annuler}
+        />
     </div>
   )
 }

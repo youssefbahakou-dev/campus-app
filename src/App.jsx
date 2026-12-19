@@ -11,37 +11,51 @@ function App() {
   const [idSelectionne, setIdSelectionne] = useState(null);  
   const [search, setSearch] = useState('');  
   const [checked, setChecked] = useState(false);
+  const [inscriptions, setInscriptions] = useState([]);
   let FirstFiltredateliers = ateliers
   if(checked){
     FirstFiltredateliers = ateliers.filter(a => a.places > 0)
   }
-  const SecondFiltredateliers = FirstFiltredateliers.filter( a => a.titre.toLowerCase().includes(search.toLowerCase()) || a.niveau.toLowerCase().includes(search.toLowerCase()) )
+  const SecondFiltredateliers = FirstFiltredateliers.filter( a => a.titre.toLowerCase().includes(search.trim().toLowerCase()) || a.niveau.toLowerCase().includes(search.toLowerCase()) )
   function onChoisir(id){
     setIdSelectionne(id)
   }
   function annuler(){
     setIdSelectionne(null)
   }
+  function ajouterInscription(nouvelleInscription) {
+    setInscriptions([...inscriptions, nouvelleInscription]);
+  }
   return(
     <main>
       <Entete ateliers={ateliers}/>
       <RechercheEtCase search={search} setSearch={setSearch} checked={checked} setChecked={setChecked}/>
-      <div className='CartesContainer'>
-        {SecondFiltredateliers.map((atelier) =>
-          (<CarteAtelier 
-            key={atelier.id} 
-            id={atelier.id} 
-            titre={atelier.titre}
-            niveau={atelier.niveau}
-            places={atelier.places}
-            onChoisir={onChoisir}
-            idSelectionne={idSelectionne}
-            />
-          )
-        )}
-      </div>
+        {
+        SecondFiltredateliers.length === 0 
+        ? 
+        (<div className='aucunAtelier'><p>Aucun atelier trouvé</p></div>)
+        :
+        (
+        <div className='CartesContainer'>
+          {SecondFiltredateliers.map((atelier) =>
+            (<CarteAtelier 
+              key={atelier.id} 
+              id={atelier.id} 
+              titre={atelier.titre}
+              niveau={atelier.niveau}
+              places={atelier.places}
+              onChoisir={onChoisir}
+              idSelectionne={idSelectionne}
+              />
+            )
+          )}
+        </div>
+        )
+        }
       {idSelectionne && <Inscription atelier={ateliers.find(atelier => atelier.id === idSelectionne)}
-                                      annuler={annuler}/>}
+                                     annuler={annuler} 
+                                     ajouterInscription={ajouterInscription}
+                                     inscriptions={inscriptions}/>}
       <PiedDePage/>
     </main>
   )
